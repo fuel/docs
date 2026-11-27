@@ -300,7 +300,7 @@ Event::trigger('my_event');
 								<tr>
 									<th><kbd>$return_type</kbd></th>
 									<td><pre class="php"><code>'string'</code></pre></td>
-									<td>What type of return data you expect. (string, array, json, none, serialized) - <strong>Default is string</strong></td>
+									<td>What type of return data you expect. (valid types: string, array, json, none, serialized, bool)</td>
 								</tr>
 								<tr>
 									<th><kbd>$reversed</kbd></th>
@@ -322,6 +322,16 @@ Event::trigger('my_event');
 					</tr>
 					</tbody>
 				</table>
+				<p class="note">
+					<strong>Note</strong>: when the return type "string" is used, it is assumed that all event calls return a string value, and the trigger call
+					returns all return strings concatenated without a separator. If you want to have access to all individual return values, use the
+					return type "array" instead.
+				</p>
+				<p class="note">
+					<strong>Note</strong>: when the return type "bool" is used, it is assumed that all event calls return a boolean, and the trigger call only 
+					returns <kbd>true</kbd> if ALL events called returned <kbd>true</kbd>. If you want to have access to all individual return
+					values, use the return type "array" instead.
+				</p>
 			</article>
 
 			<article>
